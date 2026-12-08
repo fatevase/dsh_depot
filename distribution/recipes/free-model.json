@@ -6,15 +6,15 @@
   "npmName": "dsh-our-free-model",
   "channel": {
     "type": "fixed",
-    "ref": "04976f4ca43f419f740f2da75305075c494c531f",
+    "ref": "a34c68caf292a0ac04f772526fadd33001da5584",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v3.0.0",
-    "commit": "04976f4ca43f419f740f2da75305075c494c531f",
-    "version": "3.0.0"
+    "ref": "v3.0.1",
+    "commit": "a34c68caf292a0ac04f772526fadd33001da5584",
+    "version": "3.0.1"
   },
-  "allowedVersions": "3.0.0",
+  "allowedVersions": "3.0.1",
   "hostRange": "0.2.2-rc.5",
   "targets": [
     "macos-arm64",
@@ -67,6 +67,7 @@
     "v2.9.1": "748d97a9dde64eb024be832bbaf66d27f6cfb4fd",
     "v2.9.2": "6ae1306da663a7fae25157b6d2aa70115cead06f",
     "v2.9.3": "38e70ee26e4a1f3c3c85cc1320bab8ebe9230b56",
-    "v3.0.0": "04976f4ca43f419f740f2da75305075c494c531f"
+    "v3.0.0": "04976f4ca43f419f740f2da75305075c494c531f",
+    "v3.0.1": "a34c68caf292a0ac04f772526fadd33001da5584"
   }
 }
