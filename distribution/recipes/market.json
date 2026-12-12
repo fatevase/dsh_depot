@@ -6,15 +6,15 @@
   "npmName": "dshmarket",
   "channel": {
     "type": "fixed",
-    "ref": "fe64adaac52d733e570fa17dda3439b8dbf725d0",
+    "ref": "ce26443809f94f9f626e9d33c177467bab80a5a1",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v1.88.0",
-    "commit": "fe64adaac52d733e570fa17dda3439b8dbf725d0",
-    "version": "1.88.0"
+    "ref": "v1.88.1",
+    "commit": "ce26443809f94f9f626e9d33c177467bab80a5a1",
+    "version": "1.88.1"
   },
-  "allowedVersions": "1.88.0",
+  "allowedVersions": "1.88.1",
   "hostRange": "0.2.2-rc.5",
   "targets": [
     "macos-arm64",
@@ -100,6 +100,7 @@
     "v1.86.0": "b13dfa1bbec8c0827ffe082989468ce8dd63afb7",
     "v1.86.1": "44047ece6357e58ccd303e33298d5ad0f26abcfe",
     "v1.87.1": "116d506175afee4349324da3bc0edf8cb62e58ef",
-    "v1.88.0": "fe64adaac52d733e570fa17dda3439b8dbf725d0"
+    "v1.88.0": "fe64adaac52d733e570fa17dda3439b8dbf725d0",
+    "v1.88.1": "ce26443809f94f9f626e9d33c177467bab80a5a1"
   }
 }
