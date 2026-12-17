@@ -331776,10 +331776,10 @@
   "candidateReport": {
     "schemaVersion": 1,
     "projectionVersion": 3,
-    "runId": 49961812094,
+    "runId": 50106437783,
     "runAttempt": 1,
-    "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
-    "completedAt": "2026-12-17T02:52:37Z",
+    "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
+    "completedAt": "2026-12-17T17:01:54Z",
     "counts": {
       "compiled": 264,
       "failed": 33,
@@ -331790,22 +331790,22 @@
         "repositoryId": 1385896447,
         "repository": "Ebony-Vinyl/dsh-our-free-model",
         "npmName": "dsh-our-free-model",
-        "commit": "0e85c0f25aed1ee54ce90b081d8bbd5d3f974a52",
-        "runId": 49961812094,
+        "commit": "d8201b50cb3b8568500ee2e14acd6207e81b64b9",
+        "runId": 50106437783,
         "runAttempt": 1,
-        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
+        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
         "results": {
           "macos-arm64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:51:04.594Z",
-            "seconds": 18.365,
+            "startedAt": "2026-12-17T16:59:24.317Z",
+            "seconds": 50.21,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "2e46702567bc672c97a7102709d33b65bc7ee52a6f1ad118c6a248cb38c4640f",
-            "sourceSha256": "b76de95e79261142747f5c9fd9c57a4a758797614a12599509cea8229f537f11",
+            "adapterDigest": "72fe0132ac27bdfba93a8052dfed61a7fdccc6bf6379807f34fa3fa7e3ae7782",
+            "sourceSha256": "25b645506a512d1a68c49d050a6cdeccc6573ecfc4f52de6698290ac2c831320",
             "steps": [
               {
                 "stage": "pack-0",
@@ -331820,21 +331820,21 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.965
+                "seconds": 2.002
               }
             ],
             "runtimeDependencies": [],
-            "version": "3.1.2",
+            "version": "3.1.3",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074702217",
-            "artifactsExpiresAt": "2026-12-24T02:52:05Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141274144",
+            "artifactsExpiresAt": "2026-12-24T17:01:31Z",
             "files": [
               {
                 "name": "dsh-our-free-model",
-                "version": "3.1.2",
-                "filename": "dsh-our-free-model-3.1.2.tgz",
-                "bytes": 3027743,
-                "sha256": "190584f9219c2171fda1022798a0a64aeacf9edb9fa369f675e21cc62ed9085b",
+                "version": "3.1.3",
+                "filename": "dsh-our-free-model-3.1.3.tgz",
+                "bytes": 3051771,
+                "sha256": "93992fead4b66af88feddf236ac7585a9065355c9974db89610024f451e6bc44",
                 "hostPeers": {
                   "@deepseek-ai/cordis": "^4.0.2",
                   "@deepseek-ai/dsh-commands": "^0.1.2-rc.1 || ^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.3.0-rc.1",
@@ -331847,16 +331847,16 @@
             ]
           },
           "linux-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:04.530Z",
-            "seconds": 24.99,
+            "startedAt": "2026-12-17T16:54:13.050Z",
+            "seconds": 18.735,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "2e46702567bc672c97a7102709d33b65bc7ee52a6f1ad118c6a248cb38c4640f",
-            "sourceSha256": "b76de95e79261142747f5c9fd9c57a4a758797614a12599509cea8229f537f11",
+            "adapterDigest": "72fe0132ac27bdfba93a8052dfed61a7fdccc6bf6379807f34fa3fa7e3ae7782",
+            "sourceSha256": "25b645506a512d1a68c49d050a6cdeccc6573ecfc4f52de6698290ac2c831320",
             "steps": [
               {
                 "stage": "pack-0",
@@ -331871,21 +331871,21 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 1.02
+                "seconds": 1.005
               }
             ],
             "runtimeDependencies": [],
-            "version": "3.1.2",
+            "version": "3.1.3",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074099958",
-            "artifactsExpiresAt": "2026-12-24T02:47:12Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17140548549",
+            "artifactsExpiresAt": "2026-12-24T16:55:15Z",
             "files": [
               {
                 "name": "dsh-our-free-model",
-                "version": "3.1.2",
-                "filename": "dsh-our-free-model-3.1.2.tgz",
-                "bytes": 3027743,
-                "sha256": "190584f9219c2171fda1022798a0a64aeacf9edb9fa369f675e21cc62ed9085b",
+                "version": "3.1.3",
+                "filename": "dsh-our-free-model-3.1.3.tgz",
+                "bytes": 3051771,
+                "sha256": "93992fead4b66af88feddf236ac7585a9065355c9974db89610024f451e6bc44",
                 "hostPeers": {
                   "@deepseek-ai/cordis": "^4.0.2",
                   "@deepseek-ai/dsh-commands": "^0.1.2-rc.1 || ^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.3.0-rc.1",
@@ -331898,16 +331898,16 @@
             ]
           },
           "win32-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:31.225Z",
-            "seconds": 18.758,
+            "startedAt": "2026-12-17T16:54:39.294Z",
+            "seconds": 8.049,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "2e46702567bc672c97a7102709d33b65bc7ee52a6f1ad118c6a248cb38c4640f",
-            "sourceSha256": "b76de95e79261142747f5c9fd9c57a4a758797614a12599509cea8229f537f11",
+            "adapterDigest": "72fe0132ac27bdfba93a8052dfed61a7fdccc6bf6379807f34fa3fa7e3ae7782",
+            "sourceSha256": "25b645506a512d1a68c49d050a6cdeccc6573ecfc4f52de6698290ac2c831320",
             "steps": [
               {
                 "stage": "pack-0",
@@ -331922,21 +331922,21 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 1.287
+                "seconds": 1.213
               }
             ],
             "runtimeDependencies": [],
-            "version": "3.1.2",
+            "version": "3.1.3",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17073618180",
-            "artifactsExpiresAt": "2026-12-24T02:47:45Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141078169",
+            "artifactsExpiresAt": "2026-12-24T16:55:36Z",
             "files": [
               {
                 "name": "dsh-our-free-model",
-                "version": "3.1.2",
-                "filename": "dsh-our-free-model-3.1.2.tgz",
-                "bytes": 3027743,
-                "sha256": "190584f9219c2171fda1022798a0a64aeacf9edb9fa369f675e21cc62ed9085b",
+                "version": "3.1.3",
+                "filename": "dsh-our-free-model-3.1.3.tgz",
+                "bytes": 3051771,
+                "sha256": "93992fead4b66af88feddf236ac7585a9065355c9974db89610024f451e6bc44",
                 "hostPeers": {
                   "@deepseek-ai/cordis": "^4.0.2",
                   "@deepseek-ai/dsh-commands": "^0.1.2-rc.1 || ^0.1.7-rc.2 || ^0.2.0-rc.1 || ^0.2.1-rc.1 || ^0.2.2-rc.1 || ^0.3.0-rc.1",
@@ -331954,23 +331954,23 @@
         "repositoryId": 1331636953,
         "repository": "zhu1090093659/dsh-web",
         "npmName": "dsh-web",
-        "commit": "fbc14ca519d1f2258b43c4c6db1b16da67107d16",
-        "runId": 49961812094,
+        "commit": "39346a987976d51e53d744a4a39eecea4ad23b96",
+        "runId": 50106437783,
         "runAttempt": 1,
-        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
+        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
         "results": {
           "macos-arm64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:51:26.017Z",
-            "seconds": 24.447,
+            "startedAt": "2026-12-17T17:00:25.076Z",
+            "seconds": 46.942,
             "stage": "pack-0",
             "dependencyMode": "source-lock",
-            "adapterDigest": "9141bd0eff8a769308fe8a3077e07acef4c261eda13edd2c5754bb8fcf315e67",
-            "sourceSha256": "0c0e5504215cc0400ec0c833df0fe1bbb873faa35e98b552442f1218950f9412",
-            "lockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+            "adapterDigest": "ec05489bcdc72f5771b86a95a86b8be7ccec3400ab8689b878cd750d275b6276",
+            "sourceSha256": "04f671056e1f1b4b02ff5f1026e73b260d0a9742d0845a3baed7577ca86cd459",
+            "lockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
             "steps": [
               {
                 "stage": "source-init",
@@ -331984,7 +331984,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.032
+                "seconds": 0.061
               },
               {
                 "stage": "source-remote",
@@ -332001,7 +332001,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.007
+                "seconds": 0.018
               },
               {
                 "stage": "source-fetch",
@@ -332018,11 +332018,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "fbc14ca519d1f2258b43c4c6db1b16da67107d16"
+                  "39346a987976d51e53d744a4a39eecea4ad23b96"
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.402
+                "seconds": 0.627
               },
               {
                 "stage": "source-identity",
@@ -332037,7 +332037,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.007
+                "seconds": 0.013
               },
               {
                 "stage": "source-components",
@@ -332062,7 +332062,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 5.355
+                "seconds": 7.138
               },
               {
                 "stage": "dependencies-0",
@@ -332079,7 +332079,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 11.596
+                "seconds": 22.749
               },
               {
                 "stage": "build",
@@ -332093,7 +332093,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 6.076
+                "seconds": 14.106
               },
               {
                 "stage": "pack-0",
@@ -332110,37 +332110,37 @@
                 ],
                 "cwd": "source/packages/dsh-web-all",
                 "exitCode": 0,
-                "seconds": 0.306
+                "seconds": 0.701
               }
             ],
             "dependencies": [
               {
                 "path": ".",
                 "manager": "pnpm",
-                "sourceLockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+                "sourceLockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
                 "mode": "source-lock",
-                "sha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9"
+                "sha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c"
               }
             ],
-            "version": "0.4.28",
+            "version": "0.4.29",
             "error": "ENOENT: no such file or directory, open '/Users/runner/work/dsh_depot/dsh_depot/.runtime/candidate-builds/results/1331636953/source/packages/dsh-git-graph/package.json'",
             "errorCategory": "package_contents",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:52:05Z",
+            "artifactsExpiresAt": "2026-12-24T17:01:31Z",
             "files": []
           },
           "linux-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:33.306Z",
-            "seconds": 24.979,
+            "startedAt": "2026-12-17T16:54:35.371Z",
+            "seconds": 26.771,
             "stage": "pack-0",
             "dependencyMode": "source-lock",
-            "adapterDigest": "9141bd0eff8a769308fe8a3077e07acef4c261eda13edd2c5754bb8fcf315e67",
-            "sourceSha256": "0c0e5504215cc0400ec0c833df0fe1bbb873faa35e98b552442f1218950f9412",
-            "lockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+            "adapterDigest": "ec05489bcdc72f5771b86a95a86b8be7ccec3400ab8689b878cd750d275b6276",
+            "sourceSha256": "04f671056e1f1b4b02ff5f1026e73b260d0a9742d0845a3baed7577ca86cd459",
+            "lockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
             "steps": [
               {
                 "stage": "source-init",
@@ -332171,7 +332171,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.005
+                "seconds": 0.006
               },
               {
                 "stage": "source-fetch",
@@ -332188,11 +332188,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "fbc14ca519d1f2258b43c4c6db1b16da67107d16"
+                  "39346a987976d51e53d744a4a39eecea4ad23b96"
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.466
+                "seconds": 0.596
               },
               {
                 "stage": "source-identity",
@@ -332232,7 +332232,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 5.011
+                "seconds": 7.084
               },
               {
                 "stage": "dependencies-0",
@@ -332249,7 +332249,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 6.101
+                "seconds": 5.969
               },
               {
                 "stage": "build",
@@ -332263,7 +332263,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 11.771
+                "seconds": 11.352
               },
               {
                 "stage": "pack-0",
@@ -332280,37 +332280,37 @@
                 ],
                 "cwd": "source/packages/dsh-web-all",
                 "exitCode": 0,
-                "seconds": 0.569
+                "seconds": 0.693
               }
             ],
             "dependencies": [
               {
                 "path": ".",
                 "manager": "pnpm",
-                "sourceLockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+                "sourceLockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
                 "mode": "source-lock",
-                "sha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9"
+                "sha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c"
               }
             ],
-            "version": "0.4.28",
+            "version": "0.4.29",
             "error": "ENOENT: no such file or directory, open '/home/runner/work/dsh_depot/dsh_depot/.runtime/candidate-builds/results/1331636953/source/packages/dsh-git-graph/package.json'",
             "errorCategory": "package_contents",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:47:12Z",
+            "artifactsExpiresAt": "2026-12-24T16:55:15Z",
             "files": []
           },
           "win32-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:58.804Z",
-            "seconds": 33,
+            "startedAt": "2026-12-17T16:54:53.732Z",
+            "seconds": 29.121,
             "stage": "pack-0",
             "dependencyMode": "source-lock",
-            "adapterDigest": "9141bd0eff8a769308fe8a3077e07acef4c261eda13edd2c5754bb8fcf315e67",
-            "sourceSha256": "0c0e5504215cc0400ec0c833df0fe1bbb873faa35e98b552442f1218950f9412",
-            "lockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+            "adapterDigest": "ec05489bcdc72f5771b86a95a86b8be7ccec3400ab8689b878cd750d275b6276",
+            "sourceSha256": "04f671056e1f1b4b02ff5f1026e73b260d0a9742d0845a3baed7577ca86cd459",
+            "lockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
             "steps": [
               {
                 "stage": "source-init",
@@ -332324,7 +332324,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.052
+                "seconds": 0.041
               },
               {
                 "stage": "source-remote",
@@ -332341,7 +332341,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.044
+                "seconds": 0.036
               },
               {
                 "stage": "source-fetch",
@@ -332358,11 +332358,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "fbc14ca519d1f2258b43c4c6db1b16da67107d16"
+                  "39346a987976d51e53d744a4a39eecea4ad23b96"
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.33
+                "seconds": 0.397
               },
               {
                 "stage": "source-identity",
@@ -332377,7 +332377,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.044
+                "seconds": 0.034
               },
               {
                 "stage": "source-components",
@@ -332402,7 +332402,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 4.855
+                "seconds": 5.437
               },
               {
                 "stage": "dependencies-0",
@@ -332419,7 +332419,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 12.34
+                "seconds": 9.905
               },
               {
                 "stage": "build",
@@ -332433,7 +332433,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 12.463
+                "seconds": 11.101
               },
               {
                 "stage": "pack-0",
@@ -332450,23 +332450,23 @@
                 ],
                 "cwd": "source\\packages\\dsh-web-all",
                 "exitCode": 0,
-                "seconds": 0.564
+                "seconds": 0.441
               }
             ],
             "dependencies": [
               {
                 "path": ".",
                 "manager": "pnpm",
-                "sourceLockSha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9",
+                "sourceLockSha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c",
                 "mode": "source-lock",
-                "sha256": "d2037bbdfd52c629fd2518416727cb5643639f69477b88f65c06aeca9a8873c9"
+                "sha256": "684e73eefdcf6369d143b8ac6cb75c0d3d8b946e3740be6fb901084ff2f87a2c"
               }
             ],
-            "version": "0.4.28",
+            "version": "0.4.29",
             "error": "ENOENT: no such file or directory, open 'D:\\a\\dsh_depot\\dsh_depot\\.runtime\\candidate-builds\\results\\1331636953\\source\\packages\\dsh-git-graph\\package.json'",
             "errorCategory": "package_contents",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:47:45Z",
+            "artifactsExpiresAt": "2026-12-24T16:55:36Z",
             "files": []
           }
         }
@@ -332475,53 +332475,53 @@
         "repositoryId": 1339256252,
         "repository": "YuJunZhiXue/dsh-purge",
         "npmName": "dsh-purge",
-        "runId": 49961812094,
+        "runId": 50106437783,
         "runAttempt": 1,
-        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
+        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
         "results": {
           "macos-arm64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:51:50.465Z",
+            "startedAt": "2026-12-17T17:01:12.021Z",
             "seconds": 0,
             "adapterDigest": "358a57809f075eafc1db179942beb5e5bc4d9d22d8dbde431bec835d80f91753",
             "steps": [],
             "error": "Source discovery: GitHub GET /repos/YuJunZhiXue/dsh-purge returned 404",
             "errorCategory": "compile",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:52:05Z",
+            "artifactsExpiresAt": "2026-12-24T17:01:31Z",
             "files": []
           },
           "linux-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:58.286Z",
+            "startedAt": "2026-12-17T16:55:02.142Z",
             "seconds": 0,
             "adapterDigest": "358a57809f075eafc1db179942beb5e5bc4d9d22d8dbde431bec835d80f91753",
             "steps": [],
             "error": "Source discovery: GitHub GET /repos/YuJunZhiXue/dsh-purge returned 404",
             "errorCategory": "compile",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:47:12Z",
+            "artifactsExpiresAt": "2026-12-24T16:55:15Z",
             "files": []
           },
           "win32-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "failed",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:47:31.806Z",
+            "startedAt": "2026-12-17T16:55:22.854Z",
             "seconds": 0,
             "adapterDigest": "358a57809f075eafc1db179942beb5e5bc4d9d22d8dbde431bec835d80f91753",
             "steps": [],
             "error": "Source discovery: GitHub GET /repos/YuJunZhiXue/dsh-purge returned 404",
             "errorCategory": "compile",
             "warnings": [],
-            "artifactsExpiresAt": "2026-12-24T02:47:45Z",
+            "artifactsExpiresAt": "2026-12-24T16:55:36Z",
             "files": []
           }
         }
@@ -332531,17 +332531,17 @@
         "repository": "yjh051108/dsh-routing-suite",
         "npmName": "@dsh-external/dsh-super-injector",
         "commit": "195273352f23bff7f9023ebe2ec0cdbdf9c98f10",
-        "runId": 49961812094,
+        "runId": 50106437783,
         "runAttempt": 1,
-        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
+        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
         "results": {
           "macos-arm64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:51:50.466Z",
-            "seconds": 8.301,
+            "startedAt": "2026-12-17T17:01:12.022Z",
+            "seconds": 11.68,
             "stage": "pack-0",
             "dependencyMode": "trial-resolution",
             "adapterDigest": "67a3e89ef85f04417848cd3c1dbc0c63dccb7b6fb6422dabc1e48f83ac33b767",
@@ -332562,7 +332562,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.38
+                "seconds": 1.234
               },
               {
                 "stage": "build",
@@ -332574,7 +332574,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 7.162
+                "seconds": 8.861
               },
               {
                 "stage": "pack-0",
@@ -332589,7 +332589,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.292
+                "seconds": 0.588
               }
             ],
             "dependencies": [
@@ -332606,8 +332606,8 @@
               "类型声明文件缺失：./injector/lib/types/index.d.ts",
               "类型声明文件缺失：./injector/lib/types/client/index.d.ts"
             ],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074702217",
-            "artifactsExpiresAt": "2026-12-24T02:52:05Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141274144",
+            "artifactsExpiresAt": "2026-12-24T17:01:31Z",
             "files": [
               {
                 "name": "@dsh-external/dsh-super-injector",
@@ -332625,12 +332625,12 @@
             ]
           },
           "linux-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:46:58.287Z",
-            "seconds": 8.537,
+            "startedAt": "2026-12-17T16:55:02.143Z",
+            "seconds": 7.828,
             "stage": "pack-0",
             "dependencyMode": "trial-resolution",
             "adapterDigest": "67a3e89ef85f04417848cd3c1dbc0c63dccb7b6fb6422dabc1e48f83ac33b767",
@@ -332663,7 +332663,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 7.262
+                "seconds": 6.726
               },
               {
                 "stage": "pack-0",
@@ -332678,7 +332678,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.324
+                "seconds": 0.323
               }
             ],
             "dependencies": [
@@ -332695,8 +332695,8 @@
               "类型声明文件缺失：./injector/lib/types/index.d.ts",
               "类型声明文件缺失：./injector/lib/types/client/index.d.ts"
             ],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074099958",
-            "artifactsExpiresAt": "2026-12-24T02:47:12Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17140548549",
+            "artifactsExpiresAt": "2026-12-24T16:55:15Z",
             "files": [
               {
                 "name": "@dsh-external/dsh-super-injector",
@@ -332714,12 +332714,12 @@
             ]
           },
           "win32-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:47:31.807Z",
-            "seconds": 7.882,
+            "startedAt": "2026-12-17T16:55:22.855Z",
+            "seconds": 7.397,
             "stage": "pack-0",
             "dependencyMode": "trial-resolution",
             "adapterDigest": "67a3e89ef85f04417848cd3c1dbc0c63dccb7b6fb6422dabc1e48f83ac33b767",
@@ -332740,7 +332740,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.425
+                "seconds": 0.335
               },
               {
                 "stage": "build",
@@ -332752,7 +332752,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 6.416
+                "seconds": 6.305
               },
               {
                 "stage": "pack-0",
@@ -332767,7 +332767,7 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.491
+                "seconds": 0.376
               }
             ],
             "dependencies": [
@@ -332784,8 +332784,8 @@
               "类型声明文件缺失：./injector/lib/types/index.d.ts",
               "类型声明文件缺失：./injector/lib/types/client/index.d.ts"
             ],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17073618180",
-            "artifactsExpiresAt": "2026-12-24T02:47:45Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141078169",
+            "artifactsExpiresAt": "2026-12-24T16:55:36Z",
             "files": [
               {
                 "name": "@dsh-external/dsh-super-injector",
@@ -332808,22 +332808,22 @@
         "repositoryId": 1301657572,
         "repository": "superdesigndev/treg",
         "npmName": "treg-dsh",
-        "commit": "7e6bff75867ff05448daee7da6c7f0ab459538e1",
-        "runId": 49961812094,
+        "commit": "1d69decf2dda913df227e9ee5824dba62c9d51ce",
+        "runId": 50106437783,
         "runAttempt": 1,
-        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094",
+        "runUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783",
         "results": {
           "macos-arm64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:51:58.768Z",
-            "seconds": 6.474,
+            "startedAt": "2026-12-17T17:01:23.704Z",
+            "seconds": 6.691,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "98a226bc308c9d332c0b0f2352af28d683d39ea0d2e548fb04e361793c4ad0b3",
-            "sourceSha256": "14e067901343fb1e6475ac2f78e450bb020e8ccb7feb341c6be4a1ee5f5f7a67",
+            "adapterDigest": "5891e3c8e83fa5de6a8df14848212cf11d2171fceb7019f3a6ecb4c57e458e6e",
+            "sourceSha256": "5f4818ed78b4f63b7cd4836e166a08d6223bd5e2d858d765b6e2e87cc4f98788",
             "steps": [
               {
                 "stage": "source-init",
@@ -332837,7 +332837,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.026
+                "seconds": 0.082
               },
               {
                 "stage": "source-remote",
@@ -332854,7 +332854,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.008
+                "seconds": 0.023
               },
               {
                 "stage": "source-fetch",
@@ -332871,11 +332871,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "7e6bff75867ff05448daee7da6c7f0ab459538e1"
+                  "1d69decf2dda913df227e9ee5824dba62c9d51ce"
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.403
+                "seconds": 0.873
               },
               {
                 "stage": "source-identity",
@@ -332890,7 +332890,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.01
+                "seconds": 0.035
               },
               {
                 "stage": "source-components",
@@ -332912,7 +332912,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 5.699
+                "seconds": 5.075
               },
               {
                 "stage": "pack-0",
@@ -332927,37 +332927,37 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.248
+                "seconds": 0.453
               }
             ],
             "runtimeDependencies": [],
             "version": "0.33.0",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074702217",
-            "artifactsExpiresAt": "2026-12-24T02:52:05Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141274144",
+            "artifactsExpiresAt": "2026-12-24T17:01:31Z",
             "files": [
               {
                 "name": "treg-dsh",
                 "version": "0.33.0",
                 "filename": "treg-dsh-0.33.0.tgz",
-                "bytes": 30947,
-                "sha256": "a799bb6cde32e3c678b07dc6789fd18e8738e724a0373cc2bd9b8d29067e1cb5",
+                "bytes": 31118,
+                "sha256": "7c65ef1d3fff0d46e9a2aa92f527286662d0b5f627fa48930fabf035f11b9aef",
                 "hostPeers": {},
                 "hostCompatibility": null
               }
             ]
           },
           "linux-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:47:06.825Z",
-            "seconds": 5.408,
+            "startedAt": "2026-12-17T16:55:09.972Z",
+            "seconds": 5.62,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "98a226bc308c9d332c0b0f2352af28d683d39ea0d2e548fb04e361793c4ad0b3",
-            "sourceSha256": "14e067901343fb1e6475ac2f78e450bb020e8ccb7feb341c6be4a1ee5f5f7a67",
+            "adapterDigest": "5891e3c8e83fa5de6a8df14848212cf11d2171fceb7019f3a6ecb4c57e458e6e",
+            "sourceSha256": "5f4818ed78b4f63b7cd4836e166a08d6223bd5e2d858d765b6e2e87cc4f98788",
             "steps": [
               {
                 "stage": "source-init",
@@ -332988,7 +332988,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.003
+                "seconds": 0.004
               },
               {
                 "stage": "source-fetch",
@@ -333005,11 +333005,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "7e6bff75867ff05448daee7da6c7f0ab459538e1"
+                  "1d69decf2dda913df227e9ee5824dba62c9d51ce"
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 0.522
+                "seconds": 0.391
               },
               {
                 "stage": "source-identity",
@@ -333046,7 +333046,7 @@
                 ],
                 "cwd": "source-input/git",
                 "exitCode": 0,
-                "seconds": 4.485
+                "seconds": 4.821
               },
               {
                 "stage": "pack-0",
@@ -333061,37 +333061,37 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.299
+                "seconds": 0.305
               }
             ],
             "runtimeDependencies": [],
             "version": "0.33.0",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17074099958",
-            "artifactsExpiresAt": "2026-12-24T02:47:12Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17140548549",
+            "artifactsExpiresAt": "2026-12-24T16:55:15Z",
             "files": [
               {
                 "name": "treg-dsh",
                 "version": "0.33.0",
                 "filename": "treg-dsh-0.33.0.tgz",
-                "bytes": 30947,
-                "sha256": "a799bb6cde32e3c678b07dc6789fd18e8738e724a0373cc2bd9b8d29067e1cb5",
+                "bytes": 31118,
+                "sha256": "7c65ef1d3fff0d46e9a2aa92f527286662d0b5f627fa48930fabf035f11b9aef",
                 "hostPeers": {},
                 "hostCompatibility": null
               }
             ]
           },
           "win32-x64": {
-            "runId": 49961812094,
+            "runId": 50106437783,
             "runAttempt": 1,
             "status": "compiled",
             "verification": "not-run",
-            "startedAt": "2026-12-17T02:47:39.691Z",
-            "seconds": 5.365,
+            "startedAt": "2026-12-17T16:55:30.253Z",
+            "seconds": 6.225,
             "stage": "pack-0",
             "dependencyMode": "not-installed-prebuilt-trial",
-            "adapterDigest": "98a226bc308c9d332c0b0f2352af28d683d39ea0d2e548fb04e361793c4ad0b3",
-            "sourceSha256": "14e067901343fb1e6475ac2f78e450bb020e8ccb7feb341c6be4a1ee5f5f7a67",
+            "adapterDigest": "5891e3c8e83fa5de6a8df14848212cf11d2171fceb7019f3a6ecb4c57e458e6e",
+            "sourceSha256": "5f4818ed78b4f63b7cd4836e166a08d6223bd5e2d858d765b6e2e87cc4f98788",
             "steps": [
               {
                 "stage": "source-init",
@@ -333105,7 +333105,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.052
+                "seconds": 0.04
               },
               {
                 "stage": "source-remote",
@@ -333122,7 +333122,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.044
+                "seconds": 0.034
               },
               {
                 "stage": "source-fetch",
@@ -333139,11 +333139,11 @@
                   "--depth=1",
                   "--filter=blob:none",
                   "origin",
-                  "7e6bff75867ff05448daee7da6c7f0ab459538e1"
+                  "1d69decf2dda913df227e9ee5824dba62c9d51ce"
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.337
+                "seconds": 0.301
               },
               {
                 "stage": "source-identity",
@@ -333158,7 +333158,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 0.051
+                "seconds": 0.035
               },
               {
                 "stage": "source-components",
@@ -333180,7 +333180,7 @@
                 ],
                 "cwd": "source-input\\git",
                 "exitCode": 0,
-                "seconds": 4.262
+                "seconds": 5.313
               },
               {
                 "stage": "pack-0",
@@ -333195,21 +333195,21 @@
                 ],
                 "cwd": "source",
                 "exitCode": 0,
-                "seconds": 0.475
+                "seconds": 0.386
               }
             ],
             "runtimeDependencies": [],
             "version": "0.33.0",
             "warnings": [],
-            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/49961812094/artifacts/17073618180",
-            "artifactsExpiresAt": "2026-12-24T02:47:45Z",
+            "artifactsUrl": "https://github.com/fatevase/dsh_depot/actions/runs/50106437783/artifacts/17141078169",
+            "artifactsExpiresAt": "2026-12-24T16:55:36Z",
             "files": [
               {
                 "name": "treg-dsh",
                 "version": "0.33.0",
                 "filename": "treg-dsh-0.33.0.tgz",
-                "bytes": 30947,
-                "sha256": "a799bb6cde32e3c678b07dc6789fd18e8738e724a0373cc2bd9b8d29067e1cb5",
+                "bytes": 31118,
+                "sha256": "7c65ef1d3fff0d46e9a2aa92f527286662d0b5f627fa48930fabf035f11b9aef",
                 "hostPeers": {},
                 "hostCompatibility": null
               }
