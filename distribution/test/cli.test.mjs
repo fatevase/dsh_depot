@@ -4,12 +4,16 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { execFileSync, spawnSync } from 'node:child_process'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { temporary, recipe, source } from './helpers.mjs'
+import { temporary, recipe, source, host } from './helpers.mjs'
 test('CLI writes a reusable plan without downloading or building a plugin',async t=>{
  const dir=await temporary(t);await mkdir(path.join(dir,'recipes'))
  await writeFile(path.join(dir,'recipes/fixture.json'),JSON.stringify(recipe()))
  await writeFile(path.join(dir,'discovered.json'),JSON.stringify({schemaVersion:1,sources:[source()]}))
- execFileSync(process.execPath,[fileURLToPath(new URL('../cli.mjs',import.meta.url)),'plan','--recipes',path.join(dir,'recipes'),'--discovered',path.join(dir,'discovered.json'),'--output',path.join(dir,'plan.json')])
+ // Keep the synthetic 0.2-only recipe paired with its fixture host even
+ // when refresh has already advanced the repository's real DSH version.
+ const config=path.join(dir,'config.json')
+ await writeFile(config,JSON.stringify({host}))
+ execFileSync(process.execPath,[fileURLToPath(new URL('../cli.mjs',import.meta.url)),'plan','--config',config,'--recipes',path.join(dir,'recipes'),'--discovered',path.join(dir,'discovered.json'),'--output',path.join(dir,'plan.json')])
  const {readFile}=await import('node:fs/promises');const plan=JSON.parse(await readFile(path.join(dir,'plan.json')))
  assert.equal(plan.tasks.length,3);assert.equal(plan.schemaVersion,1)
 })

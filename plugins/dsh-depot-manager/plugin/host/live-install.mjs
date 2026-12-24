@@ -13,6 +13,10 @@ export function liveInstallAdapter({profile,pluginManager,fallback,loadOperation
   if(signal?.aborted)fail('ABORT_ERR','安装已取消')
   const operations=loadOperations?await loadOperations():await import(pathToFileURL(createRequire(profile.installAnchor).resolve('@deepseek-ai/dsh-plugin-manager/operations')))
   const atomic=loadAtomic?await loadAtomic():await import(pathToFileURL(createRequire(profile.installAnchor).resolve('@deepseek-ai/dsh-atomic-write')))
+  // Check activation as well as installation before touching the profile.
+  if(typeof operations?.runProfilePnpm!=='function'||typeof atomic?.withFileLock!=='function'||typeof pluginManager?.setBundleEnabled!=='function'){
+   fail('HOST_CAPABILITY_UNVERIFIED','当前 DSH 缺少安装、写锁或启用插件所需的接口，未修改配置。')
+  }
   const logPath=path.join(action.storeDir,'dsh.log')
   await atomic.withFileLock(path.join(profile.dir,'package.json'),async()=>{
   if(signal?.aborted)fail('ABORT_ERR','安装已取消')

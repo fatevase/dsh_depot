@@ -14,8 +14,8 @@ const github=new Github({token:process.env.GITHUB_TOKEN})
 const jsonFile=async(file,value)=>{await writeFile(file,JSON.stringify(value,null,2)+'\n')}
 // Refresh tests the published compatibility policy. A new host must never
 // grant itself write support by changing the manager's manifest.
-export function managerPreviewRequired({changed,version}){
- return changed && semver.satisfies(version,manager.engines.dsh,{includePrerelease:true})
+export function managerPreviewRequired({changed,version}={}){
+ return changed===true && semver.satisfies(version,manager.engines.dsh,{includePrerelease:true})
 }
 async function refresh(){
  await mkdir(root,{recursive:true})
@@ -28,7 +28,7 @@ async function refresh(){
  if(previousHost!==version){
   const result=await runCommand({argv:[...tools.pnpm,'install','--lockfile-only','--ignore-scripts','--config.manage-package-manager-versions=false','--config.minimumReleaseAge=0'],cwd:path.resolve('distribution/host'),env,logFile:path.join(root,'host-lock.log'),timeoutMs:480000})
   if(result.exitCode)throw Error('Latest DSH dependency lock failed: '+result.output.slice(-1000))
-  if(!managerPreviewRequired({changed:true,version}))console.warn('::warning::Review manager compatibility before publishing for DSH '+version)
+  if(!managerPreviewRequired({changed:true,version}))console.warn(`::warning::DSH ${version} is outside the manager range ${manager.engines.dsh}. Review host APIs before publishing.`)
  }
  for(const file of (await readdir('distribution/recipes')).filter(f=>f.endsWith('.json')).sort()){
   const recipeFile='distribution/recipes/'+file,r=await readJson(recipeFile)

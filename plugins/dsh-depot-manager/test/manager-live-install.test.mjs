@@ -6,6 +6,15 @@ import {fixture} from './manager-helpers.mjs'
 import {createOperationPlan} from '../core/plans.mjs'
 import {executePlan} from '../core/operations.mjs'
 const {liveInstallAdapter}=await import('../plugin/host/live-install.mjs').catch(()=>({}))
+test('a changed host API blocks installation before locking or modifying the profile',async()=>{
+ for(const missing of ['runProfilePnpm','withFileLock','setBundleEnabled']){
+  const unexpected=()=>assert.fail('host write attempted')
+  const api={runProfilePnpm:unexpected,withFileLock:unexpected,setBundleEnabled:unexpected}
+  delete api[missing]
+  const adapter=liveInstallAdapter({loadAtomic:async()=>api,loadOperations:async()=>api,pluginManager:api})
+  await assert.rejects(adapter.applyDirect({},{action:'install'}),{code:'HOST_CAPABILITY_UNVERIFIED'})
+ }
+})
 test('plugin UI installs via the running DSH package service with offline flags and no external CLI',async t=>{
  assert.equal(typeof liveInstallAdapter,'function');const f=await fixture(t);let activated=false
  await writeFile(path.join(f.profile,'node_modules/.modules.yaml'),'storeDir: /custom/existing-store/v11\npackageManager: pnpm@11.25.0\n')

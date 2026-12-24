@@ -6,7 +6,7 @@
 
 在仓库根目录运行 `npm run manager:test`；`npm run manager:build` 默认构建当前平台轻量包，输出 `.runtime/manager-local/`。平台选项、依赖准备和完整包要求见[维护说明](../../MAINTAINING.md)。
 
-从管理器 0.1.19 起，CLI/Web 和官方 DeepSeek Harness Desktop（macOS/Windows）支持从 0.2.2-rc.5 到 0.2.x 末尾的正式版及预发布版，保留已适配的旧版本；保留 macOS DSH Desktop 0.12.0 兼容。Desktop 使用应用自带 DSH、Electron 和 pnpm，实际平台验证结果见随包报告。网站提供三平台完整包和轻量测试包，并显示尚未完成的验收及已知失败。测试版可下载，不代表已通过完整原生验收。
+管理器 0.1.20 允许从 0.2.2-rc.5 起的 0.x 正式版及预发布版进入兼容检查，包括 CLI/Web 和官方 DeepSeek Harness Desktop（macOS/Windows）。仍保留已适配的早期版本与 macOS DSH Desktop 0.12.0。安装前会检查宿主结构和插件管理模块。应用内载入还要求宿主提供安装、写锁和启用接口。未逐版验证的环境以实际检查结果为准，1.0.0 及其预发布版需重新适配。Desktop 使用应用自带 DSH、Electron 和 pnpm，实际平台验证结果见随包报告。网站提供三平台完整包和轻量测试包，并显示尚未完成的验收及已知失败。测试版可下载，不代表已通过完整原生验收。
 
 [下载管理器与查看逐步说明](https://fatevase.github.io/dsh_depot/manager.html)
 
