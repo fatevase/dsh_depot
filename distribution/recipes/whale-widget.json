@@ -6,16 +6,16 @@
   "npmName": "dsh-whale-widget",
   "channel": {
     "type": "fixed",
-    "ref": "5247dd6813d6e4430728f39ccc63d43cda046022",
+    "ref": "eba73e9bab96179bab2fa500319a7642218eb21d",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v0.4.2",
-    "commit": "5247dd6813d6e4430728f39ccc63d43cda046022",
-    "version": "0.4.2"
+    "ref": "v0.4.3",
+    "commit": "eba73e9bab96179bab2fa500319a7642218eb21d",
+    "version": "0.4.3"
   },
-  "allowedVersions": "0.4.2",
-  "hostRange": "0.2.2-rc.5",
+  "allowedVersions": "0.4.3",
+  "hostRange": "0.3.0-rc.4",
   "targets": [
     "macos-arm64",
     "linux-x64",
@@ -51,6 +51,7 @@
   "upstreamChannel": "release",
   "distributionScope": "跟进上游最新发布版；无发布版时跟进默认分支。每次构建固定源码与依赖，并在当前 DSH 上重新验证。",
   "releasePins": {
-    "v0.4.2": "5247dd6813d6e4430728f39ccc63d43cda046022"
+    "v0.4.2": "5247dd6813d6e4430728f39ccc63d43cda046022",
+    "v0.4.3": "eba73e9bab96179bab2fa500319a7642218eb21d"
   }
 }

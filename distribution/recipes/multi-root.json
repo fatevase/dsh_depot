@@ -6,16 +6,16 @@
   "npmName": "@dsh-electron/dsh-plugin-multi-root-workspace",
   "channel": {
     "type": "fixed",
-    "ref": "65b3e3d57426fc4d87d7980392583f644d5fd777",
+    "ref": "8af579b5e5f3981a0e0bbb6c12921556a99863d2",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v0.1.26",
-    "commit": "65b3e3d57426fc4d87d7980392583f644d5fd777",
-    "version": "0.1.26"
+    "ref": "v0.1.30",
+    "commit": "8af579b5e5f3981a0e0bbb6c12921556a99863d2",
+    "version": "0.1.30"
   },
-  "allowedVersions": "0.1.26",
-  "hostRange": "0.2.2-rc.5",
+  "allowedVersions": "0.1.30",
+  "hostRange": "0.3.0-rc.4",
   "targets": [
     "macos-arm64",
     "linux-x64",
@@ -80,6 +80,7 @@
     "v0.1.23": "8dee97a8b76f9787a1a30e688fd5270315261559",
     "v0.1.24": "287b39a73b407736b0fc20afc0bfab75283d4d97",
     "v0.1.25": "d53a9f6c0fd64392fd067069fb762b7a762ac1c4",
-    "v0.1.26": "65b3e3d57426fc4d87d7980392583f644d5fd777"
+    "v0.1.26": "65b3e3d57426fc4d87d7980392583f644d5fd777",
+    "v0.1.30": "8af579b5e5f3981a0e0bbb6c12921556a99863d2"
   }
 }
