@@ -1,5 +1,6 @@
 // Runs only against an explicit, extracted official Desktop in a disposable home.
 import path from 'node:path'
+import {createRequire} from 'node:module'
 import {fileURLToPath,pathToFileURL} from 'node:url'
 import {mkdir,readFile,writeFile,rm,cp,readdir,rename} from 'node:fs/promises'
 import {runTerminalChild} from '../../plugins/dsh-depot-manager/bootstrap/terminal-bridge.mjs'
@@ -33,7 +34,11 @@ export async function nativeDesktopSmoke(app,output){
  if(path.resolve(process.env.DSH_HOME??'')!==home)throw Error('Disposable DSH_HOME required')
  const profileDir=path.join(home,'profiles/desktop'),dshRoot=path.join(desktop.runtimeRoot,'node_modules/@deepseek-ai/dsh')
  const boot=await import(pathToFileURL(path.join(desktop.runtimeRoot,'node_modules/@deepseek-ai/dsh-app-boot/lib/index.js')))
- await mkdir(profileDir,{recursive:true});boot.initProfile(profileDir,boot.PROFILE_TEMPLATES.web.bundles)
+ // Newer Desktop releases moved the templates to the official bundle registry.
+ const resolveHost=createRequire(path.join(dshRoot,'package.json')).resolve
+ const templates=boot.PROFILE_TEMPLATES??(await import(pathToFileURL(resolveHost('@deepseek-ai/dsh-official-bundles')))).PROFILE_TEMPLATES
+ if(!templates?.web?.bundles?.length)throw Error('Desktop web profile template unavailable')
+ await mkdir(profileDir,{recursive:true});boot.initProfile(profileDir,templates.web.bundles)
  // Same API used by Desktop initialization; isolate pnpm's store for this regression.
  await writeFile(path.join(profileDir,'pnpm-workspace.yaml'),'packages:\n  - .\nnodeLinker: hoisted\nautoInstallPeers: false\nstoreDir: '+JSON.stringify(path.join(work,'store'))+'\n')
  const found=await discoverEnvironments({env:{...process.env,DSH_DEPOT_DESKTOP_APP:app},paths:[app],processes:[]})

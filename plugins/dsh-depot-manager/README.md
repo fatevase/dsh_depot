@@ -6,7 +6,7 @@
 
 在仓库根目录运行 `npm run manager:test`；`npm run manager:build` 默认构建当前平台轻量包，输出 `.runtime/manager-local/`。平台选项、依赖准备和完整包要求见[维护说明](../../MAINTAINING.md)。
 
-目前适配 DSH 0.2.1-rc.2 CLI/Web，以及官方 DeepSeek Harness Desktop 0.2.1-rc.2 的 macOS/Windows 安装布局；保留 macOS DSH Desktop 0.12.0 兼容。Desktop 使用应用自带 DSH、Electron 和 pnpm，实际平台验证结果见随包报告。网站提供三平台完整包和轻量测试包，并显示尚未完成的验收及已知失败。测试版可下载，不代表已通过完整原生验收。
+从管理器 0.1.19 起，CLI/Web 和官方 DeepSeek Harness Desktop（macOS/Windows）支持从 0.2.2-rc.5 到 0.2.x 末尾的正式版及预发布版，保留已适配的旧版本；保留 macOS DSH Desktop 0.12.0 兼容。Desktop 使用应用自带 DSH、Electron 和 pnpm，实际平台验证结果见随包报告。网站提供三平台完整包和轻量测试包，并显示尚未完成的验收及已知失败。测试版可下载，不代表已通过完整原生验收。
 
 [下载管理器与查看逐步说明](https://fatevase.github.io/dsh_depot/manager.html)
 
@@ -16,7 +16,7 @@
 
 每个安装包附带可编辑的 `settings.json`：`dshHome` 是包含 profiles 的配置主目录，`dshRoot` 是 DSH 包目录，`hostNode` 是目标 DSH 的运行时，`desktopApp` 是桌面应用、安装目录、EXE 或 `dsh.cmd` 的位置，`searchPaths` 是其他待查路径。留空自动查找，非空字段优先于环境变量。Windows 路径可用正斜杠，如 `D:/Apps/DSH`。不要把 shell 命令粘贴进路径字段。
 
-Windows 用 `install.cmd diagnose`，macOS/Linux 用 `sh install.sh diagnose` 查看只读诊断。完整包的 Node 用于运行安装器，不会自动冒充目标宿主的 Node。找到唯一的受支持 Desktop 后自动使用它并显示五项操作。选择第 1 项直接安装随包管理器，不再要求 yes。官方 Desktop 0.2.1 的命令要求先完全退出应用，运行中提交会保存任务，退出后选择第 3 项继续；CLI/Web 与旧版 Desktop 可运行中安装。安装完成后重新打开或重启。第 3 项仍可继续旧的待处理任务。多个独立环境才要求选择目标。未支持的核心版本会显示明确原因。
+Windows 用 `install.cmd diagnose`，macOS/Linux 用 `sh install.sh diagnose` 查看只读诊断。完整包的 Node 用于运行安装器，不会自动冒充目标宿主的 Node。找到唯一的受支持 Desktop 后自动使用它并显示五项操作。选择第 1 项直接安装随包管理器，不再要求 yes。官方 Desktop 自带的命令要求先完全退出应用，运行中提交会保存任务，退出后选择第 3 项继续；CLI/Web 与旧版 Desktop 可运行中安装。安装完成后重新打开或重启。第 3 项仍可继续旧的待处理任务。多个独立环境才要求选择目标。未支持的核心版本会显示明确原因。
 
 常规安装只检查离线成品和目标配置，直接调用对应 DSH 的公共插件命令；不扫描或备份整个已安装依赖目录。失败会记录真实错误与日志，不自动回滚；可以重新安装成品或先前版本。旧版恢复点仍可恢复。
 

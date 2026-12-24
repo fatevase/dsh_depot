@@ -72,7 +72,9 @@ export async function main(argv,{io,services}={}) {
  const controller=new AbortController(),stop=()=>controller.abort();process.once('SIGINT',stop);process.once('SIGTERM',stop)
  const bridged=!io?desktopTerminalIo({onAbort:stop}):null
  io??=bridged
- const rl=!io&&process.stdin.isTTY?createInterface({input:process.stdin,output:process.stdout}):null
+ // Keep Windows console line editing in cooked mode. Restoring raw mode after
+ // the Electron handoff can fail with EPERM even after a successful install.
+ const rl=!io&&process.stdin.isTTY?createInterface({input:process.stdin,output:process.stdout,terminal:process.platform!=='win32'&&!!process.stdout.isTTY}):null
  rl?.once('close',stop)
  io??={isTTY:!!process.stdin.isTTY,write:s=>process.stdout.write(String(s)),ask:q=>rl.question(q,{signal:controller.signal})}
  let phase='',phaseStarted=0

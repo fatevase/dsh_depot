@@ -77,6 +77,17 @@ test('refresh refuses a moved immutable release even after newer releases have b
  assert.doesNotThrow(()=>assertLatestRef(r,{ref:'main',commit:'c'.repeat(40),channel:'branch'}))
 })
 
+test('refresh only schedules manager previews within the declared DSH range',async()=>{
+ const {managerPreviewRequired}=await import('../update-latest.mjs')
+ const {default:manifest}=await import('../../plugins/dsh-depot-manager/plugin/package.json',{with:{type:'json'}})
+ for(const range of Object.values(manifest.peerDependencies))assert.equal(range,manifest.engines.dsh)
+ for(const version of ['0.2.0-rc.2','0.2.1-rc.5','0.2.2-rc.1','0.2.2-rc.6','0.2.6-rc.1','0.2.12'])
+  assert.equal(managerPreviewRequired({changed:true,version}),true,version)
+ for(const version of ['0.1.9','0.3.0-beta.1','0.3.0','1.0.0','unknown'])
+  assert.equal(managerPreviewRequired({changed:true,version}),false,version)
+ assert.equal(managerPreviewRequired({changed:false,version:'0.2.2-rc.5'}),false)
+})
+
 test('automatic host updates explicitly publish the manager preview without weakening stable acceptance',async()=>{
  const {readFile}=await import('node:fs/promises'),w=JSON.parse(await readFile(new URL('../../.github/workflows/manager-distribution.yml',import.meta.url)))
  assert.deepEqual(w.on.workflow_dispatch.inputs.channel.options,['stable','preview'])

@@ -31,6 +31,15 @@ for(const platform of ['win32','darwin'])for(const version of ['0.2.1-rc.2','0.2
   assert.equal(d.cliEntry,path.join(f.resources,'app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js'))
  }
 })
+test('future 0.2 patch releases can be discovered but a new minor requires review',async t=>{
+ for(const [version,supported] of [['0.2.2-rc.5',true],['0.2.2-rc.99',true],['0.2.3-rc.1',true],['0.2.10',true],['0.3.0-rc.1',false],['0.3.0',false],['invalid',false]]){
+  const f=await fixture(t,'win32',version)
+  const d=await desktopAt(f.app,{platform:'win32'})
+  assert.equal(d.supported,supported,version)
+  assert.equal(d.capabilities.writeSession,false)
+  if(!supported)assert.equal(d.blockedReason,'DESKTOP_CAPABILITY_UNVERIFIED')
+ }
+})
 test('incomplete official Desktop remains discoverable with a useful blocked reason',async t=>{
  const f=await fixture(t);await rm(f.pnpm)
  const d=await desktopAt(f.app,{platform:'win32'});assert.ok(d);assert.equal(d.supported,false);assert.equal(d.blockedReason,'DESKTOP_RUNTIME_INCOMPLETE')

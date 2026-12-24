@@ -38,11 +38,11 @@ export async function buildBootstrap({target,flavor,managerArchive,output,runtim
   await writeFile(path.join(root,'README.txt'),[
    `DSH 离线插件管理器 ${MANAGER_VERSION}`,'',
    '更新安装器：重新下载并完整解压新版；旧的解压目录和维护入口不会自动更新。',
-   `使用前：已安装并初始化 DSH ${managerManifest.engines.dsh} CLI/Web，或官方 DeepSeek Harness Desktop 0.2.1-rc.2（macOS/Windows）；保留 macOS DSH Desktop 0.12.0 兼容。`,
+   `使用前：已安装并初始化 DSH CLI/Web 或官方 DeepSeek Harness Desktop（macOS/Windows）。核心版本范围为 ${managerManifest.engines.dsh}，包含范围内的预发布版；保留 macOS DSH Desktop 0.12.0 兼容。`,
    '1. 将整个压缩包解压到本机可写目录；不要在压缩包预览窗口中运行。',
    `2. ${entry}。`,
    '3. 找到唯一的受支持 Desktop 后会自动使用应用自带 DSH，并进入五项菜单；选择“1. 安装 / 替换离线成品包”即可安装随包管理器，不再输入 yes。只有多个目标无法确定时才要求选择。',
-   '4. 查看目标和阶段提示。官方 Desktop 0.2.1 的命令要求先完全退出应用；仍在运行时任务会保存，退出后选择第 3 项继续。CLI/Web 和旧版 Desktop 可运行中安装。完成后重新打开或重启 DSH。',
+   '4. 查看目标和阶段提示。官方 Desktop 自带的命令要求先完全退出应用；仍在运行时任务会保存，退出后选择第 3 项继续。CLI/Web 和旧版 Desktop 可运行中安装。完成后重新打开或重启 DSH。',
    '5. 点击 DSH 左侧栏的“离线插件”（收起时为图标入口）进入管理页；页面跟随 DSH 明暗主题。只有宿主实际加载后才算启用成功。','',
    flavor==='full'?'本包附带独立 Node 用于启动安装助手，无需另外安装 Node 或编译工具；插件安装复用目标 DSH 的包管理入口。':'这是轻量包，需要已有 Node ^22.19.0 或 >=24；未准备 Node 时请使用完整包。',
    'core.mjs 是安装助手；runtime 是附带运行时；manager.tgz 是插件成品。安装器不附带或替换 pnpm，Desktop 使用应用自带的 pnpm 和安装包装；CLI 使用目标 DSH 原本的解析方式。',

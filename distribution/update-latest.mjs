@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {mkdir,readFile,writeFile,readdir,copyFile} from 'node:fs/promises'
 import {execFileSync} from 'node:child_process'
 import semver from 'semver'
+import manager from '../plugins/dsh-depot-manager/plugin/package.json' with {type:'json'}
 import {Github} from './lib/github.mjs'
 import {readJson,atomicJson,jsonDigest} from './lib/model.mjs'
 import {latestHostVersion,latestSource,assertLatestRef,runtimeManifest,freezeRuntimeVersions} from './lib/latest.mjs'
@@ -11,6 +12,11 @@ import {prepareTools,isolatedEnv,runCommand} from './lib/process.mjs'
 const root=path.resolve('.runtime/latest-update'),repository='fatevase/dsh_depot'
 const github=new Github({token:process.env.GITHUB_TOKEN})
 const jsonFile=async(file,value)=>{await writeFile(file,JSON.stringify(value,null,2)+'\n')}
+// Refresh tests the published compatibility policy. A new host must never
+// grant itself write support by changing the manager's manifest.
+export function managerPreviewRequired({changed,version}){
+ return changed && semver.satisfies(version,manager.engines.dsh,{includePrerelease:true})
+}
 async function refresh(){
  await mkdir(root,{recursive:true})
  const config=await readJson('distribution/config.json'),previousHost=config.host.version,version=await latestHostVersion(),errors=[],plugins=[]
@@ -22,12 +28,7 @@ async function refresh(){
  if(previousHost!==version){
   const result=await runCommand({argv:[...tools.pnpm,'install','--lockfile-only','--ignore-scripts','--config.manage-package-manager-versions=false','--config.minimumReleaseAge=0'],cwd:path.resolve('distribution/host'),env,logFile:path.join(root,'host-lock.log'),timeoutMs:480000})
   if(result.exitCode)throw Error('Latest DSH dependency lock failed: '+result.output.slice(-1000))
-  const manager=await readJson('plugins/dsh-depot-manager/plugin/package.json'),old=manager.engines?.dsh??manager.peerDependencies['@deepseek-ai/dsh-app-boot']
-  const supported=[...new Set([...old.split(' || '),version])]
-  manager.engines.dsh=supported.join(' || ')
-  for(const name of Object.keys(manager.peerDependencies))manager.peerDependencies[name]=manager.engines.dsh
-  manager.version=semver.inc(manager.version,'patch')
-  await jsonFile('plugins/dsh-depot-manager/plugin/package.json',manager)
+  if(!managerPreviewRequired({changed:true,version}))console.warn('::warning::Review manager compatibility before publishing for DSH '+version)
  }
  for(const file of (await readdir('distribution/recipes')).filter(f=>f.endsWith('.json')).sort()){
   const recipeFile='distribution/recipes/'+file,r=await readJson(recipeFile)
@@ -67,11 +68,11 @@ async function refresh(){
  console.log(JSON.stringify(report))
 }
 function trackedChanges(){return execFileSync('git',['diff','--name-only'],{encoding:'utf8'}).trim().split('\n').filter(Boolean)}
-const allowed=file=>/^distribution\/(config\.json|host\/(package\.json|pnpm-lock\.yaml)|recipes\/[a-z0-9-]+\.json|locks\/[a-z0-9-]+\.json)$/.test(file)||file==='plugins/dsh-depot-manager/plugin/package.json'
+const allowed=file=>/^distribution\/(config\.json|host\/(package\.json|pnpm-lock\.yaml)|recipes\/[a-z0-9-]+\.json|locks\/[a-z0-9-]+\.json)$/.test(file)
 async function snapshot(){
  const files=trackedChanges();if(files.some(f=>!allowed(f)))throw Error('Unexpected file in latest update')
  const report=await readJson(path.join(root,'report.json'))
- await atomicJson(path.join(root,'snapshot.json'),{base:process.env.GITHUB_SHA??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),hostChanged:report.host.changed,files:await Promise.all(files.map(async file=>({path:file,mode:'100644',type:'blob',content:await readFile(file,'utf8')})))})
+ await atomicJson(path.join(root,'snapshot.json'),{base:process.env.GITHUB_SHA??execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),host:report.host,files:await Promise.all(files.map(async file=>({path:file,mode:'100644',type:'blob',content:await readFile(file,'utf8')})))})
  if(process.env.GITHUB_OUTPUT)await import('node:fs/promises').then(fs=>fs.appendFile(process.env.GITHUB_OUTPUT,`changed=${files.length>0}\n`))
 }
 async function publish(){
@@ -88,7 +89,7 @@ async function publish(){
   console.log('Updated latest distribution inputs: '+commit.sha)
  }
  // A GITHUB_TOKEN commit does not emit push workflows; explicit dispatch does.
- for(const workflow of ['plugin-distribution.yml',...(snapshot.hostChanged?['manager-distribution.yml']:[])])await github.request(base+`/actions/workflows/${workflow}/dispatches`,{method:'POST',body:{ref:'main',...(workflow==='manager-distribution.yml'?{inputs:{publish:true,channel:'preview'}}:{})}})
+ for(const workflow of ['plugin-distribution.yml',...(managerPreviewRequired(snapshot.host)?['manager-distribution.yml']:[])])await github.request(base+`/actions/workflows/${workflow}/dispatches`,{method:'POST',body:{ref:'main',...(workflow==='manager-distribution.yml'?{inputs:{publish:true,channel:'preview'}}:{})}})
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const command=process.argv[2]??'refresh'
