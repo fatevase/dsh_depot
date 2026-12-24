@@ -6,15 +6,15 @@
   "npmName": "dsh-taskfold",
   "channel": {
     "type": "fixed",
-    "ref": "3d21fb963dd0e27db0832b46094d18d03cc01de1",
+    "ref": "25288a518194596e7bb3c46f54dd5462f99fd032",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v0.40.1",
-    "commit": "3d21fb963dd0e27db0832b46094d18d03cc01de1",
-    "version": "0.40.1"
+    "ref": "v0.40.2",
+    "commit": "25288a518194596e7bb3c46f54dd5462f99fd032",
+    "version": "0.40.2"
   },
-  "allowedVersions": "0.40.1",
+  "allowedVersions": "0.40.2",
   "hostRange": "0.3.0-rc.4",
   "targets": [
     "macos-arm64",
@@ -65,6 +65,7 @@
     "v0.39.0": "9e98e0477178ace1583ec391699a98de5ebeccc5",
     "v0.39.1": "7a82d652b0f772b0ff48af6ed3f44f9aa67f33b0",
     "v0.40.0": "bcf67181b3df19a5c844565fa47005e9ec674425",
-    "v0.40.1": "3d21fb963dd0e27db0832b46094d18d03cc01de1"
+    "v0.40.1": "3d21fb963dd0e27db0832b46094d18d03cc01de1",
+    "v0.40.2": "25288a518194596e7bb3c46f54dd5462f99fd032"
   }
 }
