@@ -6,11 +6,11 @@
   ],
   "channel": {
     "type": "fixed",
-    "ref": "51b7cfcb8f7b9c24bc78ef4dc90ae533cf760b10",
+    "ref": "c336f71d2c3199ff691f7b741792fcf9545caae4",
     "allowPrerelease": false
   },
   "allowedVersions": "0.33.0",
-  "hostRange": "0.4.0-rc.1",
+  "hostRange": "0.4.0-rc.2",
   "targets": [
     "macos-arm64",
     "linux-x64",
@@ -31,8 +31,8 @@
   "repository": "superdesigndev/treg",
   "npmName": "treg-dsh",
   "seed": {
-    "ref": "v1.4.0",
-    "commit": "51b7cfcb8f7b9c24bc78ef4dc90ae533cf760b10",
+    "ref": "v1.6.0",
+    "commit": "c336f71d2c3199ff691f7b741792fcf9545caae4",
     "version": "0.33.0"
   },
   "locks": {
@@ -70,6 +70,7 @@
     "v1.0.0": "277eeac5597c0f61268397ac9d84e10a8d437900",
     "v1.1.1": "ab648f843e64d1741df684d39436602d48fcd252",
     "v1.3.3": "f102e45e71d1fd27c19218798372d1a475b6e526",
-    "v1.4.0": "51b7cfcb8f7b9c24bc78ef4dc90ae533cf760b10"
+    "v1.4.0": "51b7cfcb8f7b9c24bc78ef4dc90ae533cf760b10",
+    "v1.6.0": "c336f71d2c3199ff691f7b741792fcf9545caae4"
   }
 }
