@@ -25,7 +25,13 @@ export async function applyDshCli(host,action,{signal,onOutput,runningProbe,owne
  await mkdir(action.storeDir,{recursive:true,mode:0o700});const logPath=path.join(action.storeDir,'dsh.log')
  await writeFile(logPath,result.stdout+'\n'+result.stderr,{mode:0o600})
  if(result.exitCode)fail('DSH_INSTALL_FAILED',`DSH 插件命令退出码 ${result.exitCode}；日志：${logPath}`,{exitCode:result.exitCode,logPath})
- const composed=await runHostCommand({executable:host.nodePath,args:native?['--expose-internals',host.desktop.cliEntry,'plugin','--profile',host.profileName,'list']:host.launch.args.concat('--dump-config'),cwd:host.profileDir,envAllowlist:env},{signal,timeoutMs:120000})
- if(composed.exitCode||/skipping profile bundle|failed to import/i.test(composed.stderr)){await writeFile(logPath,result.stdout+'\n'+result.stderr+'\n'+composed.stderr,{mode:0o600});fail('COMPOSE_FAILED',`DSH 安装后检查未通过；日志：${logPath}`)}
+ if(!action.stage)await checkDshInstall(host,action,{signal})
  return {logPath}
+}
+export async function checkDshInstall(host,action,{signal}={}){
+ const native=host.kind==='official-desktop'&&host.desktop.layout==='bundled-cli'
+ const env={...host.runtimeEnv,DSH_HOME:host.home,npm_config_offline:'true',npm_config_ignore_scripts:'true',COREPACK_ENABLE_NETWORK:'0'}
+ const logPath=path.join(action.storeDir,'dsh.log')
+ const composed=await runHostCommand({executable:host.nodePath,args:native?['--expose-internals',host.desktop.cliEntry,'plugin','--profile',host.profileName,'list']:host.launch.args.concat('--dump-config'),cwd:host.profileDir,envAllowlist:env},{signal,timeoutMs:120000})
+ if(composed.exitCode||/skipping profile bundle|failed to import/i.test(composed.stderr)){await writeFile(logPath,'\n'+composed.stderr,{mode:0o600,flag:'a'});fail('COMPOSE_FAILED',`DSH 安装后检查未通过；日志：${logPath}`)}
 }

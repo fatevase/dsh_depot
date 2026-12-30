@@ -53,8 +53,16 @@ export async function resumeBatch(id,{host,adapter,storeDir,quiesced=false,refre
     p.ownerId=b.ownerId;b.activePlan=p;await atomicJson(batchFile(storeDir,id),b)
    }
    const op=await executePlan(b.activePlan,{host,adapter,storeDir,quiesced,signal,accepted:true})
+   if(b.execution==='dsh-cli'&&['backing_up','applying','checking_install','recovering','recovery_required'].includes(op.state)){
+    // Only the child owns the journal. A second recovery_required receipt
+    // on the parent would keep the manager locked after child recovery.
+    aggregate.state='failed'
+    aggregate.result={batch:true,items:[...b.results,{operationId:op.operationId,packageName:b.activePlan.packageName,state:op.state}],partialFailure:true,remaining:b.items.length-b.next}
+    aggregate.error={code:'RECOVERY_REQUIRED',message:'请退出 DSH，选择“恢复任务”并输入子任务编号 '+op.operationId+'，恢复后再安装剩余成品。'}
+    await saveOperation(aggregate,{storeDir})
+    return aggregate
+   }
    if(op.state==='waiting_for_host_exit'){aggregate.state='waiting_for_host_exit';aggregate.result={batch:true,items:b.results};await atomicJson(batchFile(storeDir,id),b);await saveOperation(aggregate,{storeDir});return aggregate}
-   if(b.execution==='dsh-cli'&&['applying','checking_install'].includes(op.state)){aggregate.state='failed';aggregate.result={batch:true,items:[...b.results,{operationId:op.operationId,packageName:b.activePlan.packageName,state:op.state}],partialFailure:true,remaining:b.items.length-b.next};aggregate.error={code:'INTERRUPTED',message:'子任务中断，请从恢复任务结束该子任务，再重新安装剩余成品'};await saveOperation(aggregate,{storeDir});return aggregate}
    if(op.state==='failed'){b.results.push({operationId:op.operationId,packageName:b.activePlan.packageName,state:op.state,error:op.error});b.activePlan=null;b.next++;aggregate.state='failed';aggregate.result={batch:true,items:b.results,partialFailure:true,remaining:b.items.length-b.next};await atomicJson(batchFile(storeDir,id),b);await saveOperation(aggregate,{storeDir});return aggregate}
    if(!['awaiting_reload','succeeded','failed_restored','cancelled'].includes(op.state)){b.recoveryOperationId=op.operationId;aggregate.state='recovery_required';aggregate.result.items=[...b.results,{operationId:op.operationId,packageName:b.activePlan.packageName,state:op.state}];await atomicJson(batchFile(storeDir,id),b);await saveOperation(aggregate,{storeDir});return aggregate}
    const expected=op.state==='failed_restored'||op.state==='cancelled'?b.activePlan.beforeState.fingerprint:op.afterFingerprint

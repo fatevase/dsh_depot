@@ -64,9 +64,9 @@ function showPreview(io,host,preview){
  for(const warning of preview.warnings??[])io.write(`提示：${warning.message??warning.code}\n`)
 }
 function showOutcome(io,value){
- const messages={waiting_for_host_exit:'检测到 DSH 仍在运行，任务已保存。完全退出 DSH 后，重新运行脚本并选择“继续待处理任务”。',awaiting_reload:'安装完成。请重新打开或重启 DSH 以加载新插件。',succeeded:value.result?.removed?'插件已卸载，配置与业务数据保留。':'操作完成。',failed_restored:'操作未完成，已恢复原状态。',recovery_required:'操作未完成，需要从“恢复任务”检查恢复点。',failed:'DSH 安装未完成。未自动回滚，请查看下方错误；修正后可重新安装成品包。'}
+ const messages={waiting_for_host_exit:'检测到 DSH 仍在运行，任务已保存。完全退出 DSH 后，重新运行脚本并选择“继续待处理任务”。',awaiting_reload:'安装完成。请重新打开或重启 DSH 以加载新插件。',succeeded:value.result?.removed?'插件已卸载，配置与业务数据保留。':'操作完成。',failed_restored:'操作未完成，已恢复原状态。',recovery_required:'操作未完成，需要从“恢复任务”检查恢复点。',failed:value.result?.changed===false?'临时安装失败，原配置和插件未改动。':'DSH 操作未完成，未自动回滚，请检查下方错误。'}
  io.write((messages[value.state]??`任务状态：${value.state}`)+'\n');if(value.error)io.write(`${value.error.code}: ${value.error.message}\n`);if(value.operationId)io.write(`任务编号：${value.operationId}\n`)
- return ['failed','recovery_required'].includes(value.state)?2:0
+ return ['failed','failed_restored','recovery_required'].includes(value.state)?2:0
 }
 export async function main(argv,{io,services}={}) {
  const controller=new AbortController(),stop=()=>controller.abort();process.once('SIGINT',stop);process.once('SIGTERM',stop)
@@ -84,7 +84,7 @@ export async function main(argv,{io,services}={}) {
  try {
   if(!semver.satisfies(process.versions.node,CORE_NODE_RANGE))fail('RUNTIME_UNSUPPORTED',`需要 Node ${CORE_NODE_RANGE}`)
   const args=parse(argv);args.signal=controller.signal
-  const progress=event=>{const label={backing_up:'正在备份原插件和依赖…',applying:'正在调用目标 DSH 安装…',checking_install:'正在检查安装结果和 DSH 配置…',recovering:'正在恢复原配置…'}[event.state];if(label)showPhase(label)}
+  const progress=event=>{const label={backing_up:'正在保存目标插件和配置恢复点…',applying:'正在调用目标 DSH 安装…',checking_install:'正在检查安装结果和 DSH 配置…',recovering:'正在恢复原配置…'}[event.state];if(label)showPhase(label)}
   let bannerShown=false
   const banner=()=>{if(io.isTTY&&!bannerShown){io.write(`DSH 离线插件管理器 ${MANAGER_VERSION}\n`);bannerShown=true}}
   if(['install','update','remove'].includes(args.command)&&(!args.plan||args.confirm!==args.plan))fail('INPUT_REQUIRED','执行需要 --plan <编号> --confirm <同一编号>；先 inspect 生成预览')
@@ -126,7 +126,7 @@ export async function main(argv,{io,services}={}) {
    const action=await choose(io,'操作',[{label:'安装 / 替换离线成品包',value:'install'},{label:'卸载插件（保留数据）',value:'remove'},{label:'继续待处理任务',value:'resume'},{label:'查看任务',value:'status'},{label:'恢复任务',value:'recover'}]);if(!action)return 0
    if(action==='resume'){const pending=await services.pending(host.hostId);if(!pending.length){io.write('没有待处理任务。\n');return 0}const job=pending.length===1?pending[0]:await choose(io,'待处理任务',pending.map(o=>({label:`${o.packageName} / ${o.operationId}`,value:o})));if(!job)return 0;if(job.execution==='snapshot'&&await services.isRunning(host.hostId)){io.write('此旧版恢复任务需要先退出 DSH。\n');return 0}return showOutcome(io,await services.resume({host:host.hostId,operation:job.operationId,'host-exited':true,signal:controller.signal,onEvent:progress,onOutput:text=>io.write(text)}))}
    if(action==='status'){io.write(JSON.stringify(await services.status({operation:await io.ask('任务编号：')}),null,2)+'\n');return 0}
-   if(action==='recover'){const id=await io.ask('任务编号：'),preview=await services.previewRecovery({host:host.hostId,operation:id});io.write(JSON.stringify(preview,null,2)+'\n');if(preview.execution==='dsh-cli'&&!['applying','checking_install'].includes(preview.state))return 0;if(await services.isRunning(host.hostId)){io.write('DSH 仍在运行，请完全退出 DSH 后重新检查恢复点。\n');return 0}return showOutcome(io,await services.recover({plan:preview.recoveryPlanId,'host-exited':true,signal:controller.signal}))}
+   if(action==='recover'){const id=await io.ask('任务编号：'),preview=await services.previewRecovery({host:host.hostId,operation:id});io.write(JSON.stringify(preview,null,2)+'\n');if(preview.execution==='dsh-cli'&&!preview.canRestore&&!['applying','backing_up','checking_install'].includes(preview.state))return 0;if(await services.isRunning(host.hostId)){io.write('DSH 仍在运行，请完全退出 DSH 后重新检查恢复点。\n');return 0}const restored=await services.recover({plan:preview.recoveryPlanId,'host-exited':true,signal:controller.signal});const code=showOutcome(io,restored);return restored.state==='failed_restored'?0:code}
    const file=args.file||(action==='remove'?await io.ask('插件包名：'):fileURLToPath(new URL('./manager.tgz',import.meta.url)))
    const input={host:host.hostId,file}
    // Selecting the action authorizes the operation; retain inspection and show warnings.

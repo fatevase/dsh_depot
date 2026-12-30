@@ -48,7 +48,7 @@ export async function buildBootstrap({target,flavor,managerArchive,output,runtim
    'core.mjs 是安装助手；runtime 是附带运行时；manager.tgz 是插件成品。安装器不附带或替换 pnpm，Desktop 使用应用自带的 pnpm 和安装包装；CLI 使用目标 DSH 原本的解析方式。',
    '请保留所有文件。安装过程不联网下载依赖，不执行编译，不需要管理员权限或 sudo。',
    '后续通常在 DSH 的“离线插件”页面导入其他成品。也可运行 install.cmd menu --file "D:/plugins/plugin.tgz" 或 sh install.sh menu --file "/path/plugin.tgz"，再选择第 1 项安装指定包。',
-   '安装直接调用对应 DSH，不扫描或备份整个已安装依赖目录，不会自动完整回滚。失败时查看任务与日志，修正后重装成品或先前版本；旧版已创建的恢复点仍可恢复。卸载默认保留业务数据。',
+   '安装和替换时，管理器先用 DSH 在临时配置中离线安装成品，只合并目标插件和对应的锁文件记录。安装检查失败会自动恢复。若遇到外部改动，先完全退出 DSH，选择“恢复任务”并输入任务编号，管理器不会强行覆盖冲突文件。卸载默认保留业务数据。',
    '自动查找检查 PATH、常见位置、运行进程及 Windows 卸载注册表的安装位置；不扫描整个磁盘。找不到时选择“手动指定安装或配置路径”，输入或拖入 Desktop 安装目录、应用、DeepSeek Harness.exe 或 resources/runtime/cli/bin/dsh.cmd。',
    '也可用文本编辑器修改同目录 settings.json：dshHome=配置主目录（包含 profiles），dshRoot=DSH 包目录（包含 package.json），hostNode=目标 DSH 的 Node，desktopApp=桌面版应用路径，searchPaths=其他完整路径数组。空字符串表示自动查找。',
    'Windows 的 JSON 路径请使用 C:/Users/name/... 或双反斜杠；路径不是命令，不要粘贴 DSH_HOME=... 这样的 shell 表达式。settings.json 非空字段优先于环境变量。',

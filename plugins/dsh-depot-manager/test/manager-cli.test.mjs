@@ -109,3 +109,9 @@ test('a failed DSH install exits with failure and explains that no rollback happ
  const f=menuFixture();f.services.execute=async()=>({state:'failed',error:{code:'DSH_INSTALL_FAILED',message:'check dsh.log'}})
  assert.equal(await cli.main(['menu'],f),2);assert.match(f.messages.join(''),/未自动回滚/);assert.match(f.messages.join(''),/dsh.log/)
 })
+test('an automatically restored install still returns an error and reports the recovery',async()=>{
+ const f=menuFixture();f.services.execute=async()=>({state:'failed_restored',error:{code:'COMPOSE_FAILED',message:'check dsh.log'}})
+ assert.equal(await cli.main(['menu'],f),2)
+ assert.match(f.messages.join(''),/已恢复原状态/)
+ assert.match(f.messages.join(''),/COMPOSE_FAILED/)
+})
