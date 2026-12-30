@@ -59,8 +59,11 @@ export function createExportService({host,ownerId,storeDir,listBundles,resolveBu
    worker.once('exit',()=>settle(async j=>{j.state='failed';j.error={code:'EXPORT_INTERRUPTED',message:'后台导出中断，请重新导出'};await discardPayload(j)}))
   })
  }
+ let pendingPump=false
  async function pump(){
-  if(pumping||disposed)return;pumping=true
+  if(disposed)return
+  if(pumping){pendingPump=true;return}
+  pumping=true
   try{
    await initialized
    for(;;){
@@ -77,7 +80,12 @@ export function createExportService({host,ownerId,storeDir,listBundles,resolveBu
      })
     }catch(e){if(e.code==='OPERATION_BUSY'){retryTimer=setTimeout(()=>pump().catch(()=>{}),1000);retryTimer.unref();break}const j=await readJson(file(job.exportId));if(unfinished.has(j.state)||j.running){j.running=false;j.state='failed';j.error={code:e.code??'EXPORT_FAILED',message:e.name==='ManagerError'?e.message:'未能读取已安装插件'};await discardPayload(j);await save(j)}}
    }
-  }finally{pumping=false}
+  }finally{
+   pumping=false
+   // A new job can arrive after readdir() but before the last cancelled
+   // job is read. Do not lose that wakeup when this scan finds no work.
+   if(pendingPump&&!disposed){pendingPump=false;queueMicrotask(()=>pump().catch(()=>{}))}
+  }
  }
  const cleanupTimer=setInterval(()=>enqueue(async()=>{await initialized;if(!disposed)await prune()}).catch(()=>{}),cleanupIntervalMs);cleanupTimer.unref()
  const service={

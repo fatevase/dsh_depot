@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdir,writeFile,readFile,readdir,access} from 'node:fs/promises'
+import {mkdir,writeFile,readFile,readdir,access,rm} from 'node:fs/promises'
 import path from 'node:path'
 import {parse} from 'yaml'
 import {fixture} from './manager-helpers.mjs'
@@ -92,6 +92,20 @@ test('an unsupported host lock stops before changing the target',async t=>{
  assert.equal(op.result.changed,false)
  assert.equal(await f.read('node_modules/new-plugin/keep'),'previous')
  assert.equal(await f.read('package.json'),json(f.manifest))
+})
+test('a missing installed lock is rebuilt offline and removed again on rollback',async t=>{
+ for(const reject of [false,true]){
+  const f=await setup(t,{async finish({read}){
+   assert.equal(await read('node_modules/.pnpm/lock.yaml'),await read('pnpm-lock.yaml'))
+   if(reject)throw Error('installation check failed')
+  }})
+  const snapshot=f.file('node_modules/.pnpm/lock.yaml')
+  await rm(snapshot)
+  const op=await f.run()
+  assert.equal(op.state,reject?'failed_restored':'awaiting_reload')
+  if(reject)await assert.rejects(access(snapshot),{code:'ENOENT'})
+  else assert.equal(await readFile(snapshot,'utf8'),await f.read('pnpm-lock.yaml'))
+ }
 })
 test('after interruption a new manager can restore a committed replacement from disk',async t=>{
  const f=await setup(t,{replace:true}),{host,adapter,storeDir}=f.options

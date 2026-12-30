@@ -100,8 +100,12 @@ export async function commitInstall(host,op,{live,persist,signal}){
  manifest.dependencies??={}
  manifest.dependencies[name]=leaf.specifier
  const enabled=enabledManifest(manifest,name)
- const after=[before[0]!==null||empty?mergeLock(before[0],leaf):null,
-              before[1]!==null?mergeLock(before[1],leaf):null,json(live?manifest:enabled)]
+ const wanted=before[0]!==null||empty?mergeLock(before[0],leaf):null
+ // DSH may remove just the installed lock. In an existing pnpm virtual
+ // store, seed it from the wanted lock without running resolution again.
+ const virtualStore=await stat(path.join(root,'node_modules/.pnpm'))
+ const installed=before[1]!==null?mergeLock(before[1],leaf):virtualStore?wanted:null
+ const after=[wanted,installed,json(live?manifest:enabled)]
  const record={before,after,enabled,existing,incoming:await tree(staged)}
  if(!record.incoming||await configurationFingerprint(root)!==plan.beforeState.fingerprint)
   fail('HOST_CHANGED','安装期间配置发生变化')
