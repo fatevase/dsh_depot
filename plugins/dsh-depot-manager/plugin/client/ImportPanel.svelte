@@ -21,7 +21,7 @@
 </script>
 <section class="import-picker">
  <div role="region" aria-label="离线插件拖放区" class:dragging class="drop-zone" ondragover={e=>{e.preventDefault();if(!busy)dragging=true}} ondragleave={()=>dragging=false} ondrop={dropped}>
- <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><strong>拖入 .tgz 离线包或成品文件夹</strong><p>也可以选择文件。文件夹须为已构建、包含运行依赖的离线成品。</p>
+ <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg><strong>拖入 .tgz 离线包或成品文件夹</strong><p>一次最多 20 项。只解析新包，不执行安装脚本。请将插件及运行依赖一并打包。</p>
  <div class="actions"><button disabled={busy} onclick={()=>fileInput.click()}>选择离线包</button><button class="secondary" disabled={busy} onclick={()=>folderInput.click()}>选择文件夹</button></div>
  <input hidden bind:this={fileInput} type="file" accept=".tgz" multiple onchange={e=>selected(e)}/><input hidden bind:this={folderInput} type="file" webkitdirectory onchange={e=>selected(e,true)}/>
  </div></section>

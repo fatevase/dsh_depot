@@ -9,15 +9,37 @@ export async function prepareImports(client,groups,onProgress=()=>{}){
  }
  return items
 }
+export function selectionProblem(items){
+ const names=new Set()
+ for(const item of items){
+  if(item.blockers?.length)return item.blockers[0].message??'所选插件未通过检查'
+  if(names.has(item.packageName))return '同一个插件只能保留一个版本，请移除重复项。'
+  names.add(item.packageName)
+ }
+ return ''
+}
+export function previewChanges(items,installed){
+ return items.map(item=>{
+  const old=installed.find(row=>row.name===item.packageName)
+  const action=old?(old.version===item.version?'重装':'替换'):'新装'
+  return {...item,action,previousVersion:old?.version??null}
+ })
+}
 export async function installPrepared(client,items,onProgress=()=>{}){
  if(!items.length)throw new Error('请先选择离线包或成品文件夹')
- const blocker=items.flatMap(i=>i.blockers??[])[0]
- if(blocker)throw new Error(blocker.message??'所选插件未通过检查')
+ const problem=selectionProblem(items)
+ if(problem)throw new Error(problem)
  const results=[]
  for(const item of items){
   const plan=await client.plan({action:'install',importId:item.importId,acceptUnverified:true})
-  const operation=await client.start(plan.planId);results.push(operation);onProgress(operation)
-  if(['failed','recovery_required','waiting_for_host_exit'].includes(operation.state))break
+  if(item.action&&((plan.action==='replace')!==(item.action!=='新装')||
+     (plan.previousVersion??null)!==item.previousVersion)){
+   throw new Error(item.packageName+' 的已安装版本已变化，请刷新后重新核对。')
+  }
+  const operation=await client.start(plan.planId)
+  const row={...operation,result:{packageName:item.packageName,...operation.result}}
+  results.push(row);onProgress(row)
+  if(!['awaiting_reload','succeeded'].includes(row.state))break
  }
  return results
 }

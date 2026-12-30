@@ -115,3 +115,12 @@ test('an automatically restored install still returns an error and reports the r
  assert.match(f.messages.join(''),/已恢复原状态/)
  assert.match(f.messages.join(''),/COMPOSE_FAILED/)
 })
+test('stale profiles never resume an old manager package',async()=>{
+ const f=menuFixture();f.host.fingerprint='new'
+ f.io.ask=async()=> '3'
+ f.services.pending=async()=>[{packageName:'dsh-depot-manager',version:'0.1.20',operationId:'old',hostFingerprint:'old'}]
+ assert.equal(await cli.main(['menu'],f),2)
+ assert.match(f.messages.join(''),/目标配置已变化.*0\.1\.20/)
+ assert.match(f.messages.join(''),/第 1 项/)
+ assert.equal(f.calls.length,0)
+})

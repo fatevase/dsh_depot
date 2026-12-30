@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
   import PluginCard from './PluginCard.svelte'
   import PluginIcon from './PluginIcon.svelte'
+  import NativeInstall from './NativeInstall.svelte'
   import Guide from './Guide.svelte'
   import ManagerDownload from './ManagerDownload.svelte'
   import BuildProof from './BuildProof.svelte'
@@ -113,7 +114,10 @@
                 {#if unverified}<div class="dv-unverified-warning" role="note"><strong>未验证包 · 可下载</strong><p>{verificationMessage(selectedPackage)} 此包尚不能保证在你的设备上正常离线安装和运行。</p></div>{/if}
                 <div class="dv-install-step"><span>01</span><div><h3>确认环境与安装包</h3><p>当前包对应 {platforms[target]}。{unverified?'构建使用的宿主为':'已验证宿主为'} DSH {selectedPackage.host.version}、Node {selectedPackage.host.node}。</p></div></div>
                 <div class="dv-install-step"><span>02</span><div><h3>核对 SHA-256</h3><p>在终端中校验文件，结果应与“构建与验证”中的 SHA-256 完全一致。</p><code class="dv-code">{target==='win32-x64'?`Get-FileHash -Algorithm SHA256 "./${selectedPackage.fileName}"`:`${target==='linux-x64'?'sha256sum':'shasum -a 256'} "./${selectedPackage.fileName}"`}</code></div></div>
-                <div class="dv-install-step"><span>03</span><div><h3>从本地安装</h3><p>将命令中的相对路径替换为你的实际包路径。</p></div></div><div class="dv-command-head"><span>安装命令</span><button type="button" class="dv-text-link" onclick={copyInstall}>{installCopied||'复制命令'}</button><span class="dv-sr-only" role="status">{installCopied}</span></div><code class="dv-code">{installCommand(selectedPackage)}</code><p>安装完成后重新启动 DSH，再查看插件是否启用。此命令安装到 web profile；使用其他 profile 时替换 <span class="dv-mono">web</span>。DSH、Node 和外部 API 凭据需要预先准备。</p>
+                <div class="dv-install-step"><span>03</span><div><h3>选择安装方式</h3>
+                  <NativeInstall url={packageHref?.endsWith('.tgz')?packageHref:null}/>
+                  <p><strong>强制离线安装</strong> · 在 DSH 左侧「离线插件」中载入下载的 .tgz。管理器只处理本次导入的成品，缺少依赖时停止。<a class="dv-text-link" href="manager.html">获取离线插件管理器</a></p>
+                  <h3>CLI / Web</h3><p>将命令中的相对路径替换为你的实际包路径。</p></div></div><div class="dv-command-head"><span>安装命令</span><button type="button" class="dv-text-link" onclick={copyInstall}>{installCopied||'复制命令'}</button><span class="dv-sr-only" role="status">{installCopied}</span></div><code class="dv-code">{installCommand(selectedPackage)}</code><p>安装完成后重新启动 DSH，再查看插件是否启用。此命令安装到 web profile；使用其他 profile 时替换 <span class="dv-mono">web</span>。DSH、Node 和外部 API 凭据需要预先准备。</p>
               {:else if plugin.trial&&!plugin.trial.outdated}<CandidateBuild trial={plugin.trial} {target} active={tab==='install'}/>{:else}<div class="dv-empty" style="text-align:left;padding:24px 19px"><h2>{platforms[target]} · {platformState(catalog,plugin,target).label}</h2><p style="margin:10px 0 0">{platformState(catalog,plugin,target).message}</p></div>{/if}
             </section>
             <section id="depot-proof-panel" role="tabpanel" aria-labelledby="depot-proof-tab" hidden={tab!=='proof'}><h2>构建与验证记录</h2>{#if plugin.trial}<CandidateBuild trial={plugin.trial} {target} active={tab==='proof'}/>{/if}<p>{selectedPackage?unverified?'当前包已完成打包，验证未通过。下面逐项列出已有检查结果；没有通过记录的项目不表示可用。':'下面是当前所选平台安装包的验证范围。平台切换后，报告与校验值对应所选包。':'当前平台尚无公开发布的包。'}</p>

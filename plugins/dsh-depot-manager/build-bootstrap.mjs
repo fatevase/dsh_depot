@@ -37,6 +37,7 @@ export async function buildBootstrap({target,flavor,managerArchive,output,runtim
   const entry=target==='win32-x64'?'双击 install.cmd':target==='macos-arm64'?'打开 install.command；也可在终端运行 sh install.sh':'在终端运行 sh install.sh（支持 SSH）'
   await writeFile(path.join(root,'README.txt'),[
    `DSH 离线插件管理器 ${MANAGER_VERSION}`,'',
+   '首次安装可在 DSH 的 Plugins 中选择「添加插件 → 安装第三方插件」，粘贴对应平台的管理器 .tgz 直链或本机绝对路径。安装完成后点击「立即启用」，再进入左侧「离线插件」。此方式可能联网解析依赖。若要求强制离线，请使用完整包或轻量包，在桌面版完全退出后运行独立安装助手。请保留同版本助手，用于处理异常中断。',
    '更新安装器：重新下载并完整解压新版；旧的解压目录和维护入口不会自动更新。',
    `使用前：已安装并初始化 DSH CLI/Web 或官方 DeepSeek Harness Desktop（macOS/Windows）。核心版本范围为 ${managerManifest.engines.dsh}，包含范围内的预发布版；保留 macOS DSH Desktop 0.12.0 兼容。`,
    '1. 将整个压缩包解压到本机可写目录；不要在压缩包预览窗口中运行。',
