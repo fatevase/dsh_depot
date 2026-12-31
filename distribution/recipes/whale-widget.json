@@ -6,15 +6,15 @@
   "npmName": "dsh-whale-widget",
   "channel": {
     "type": "fixed",
-    "ref": "86e995fb932393919503f5265fb2b06aa1038003",
+    "ref": "2a54a6e9a2a64cf082212f8d94bb218ebc385d4b",
     "allowPrerelease": false
   },
   "seed": {
-    "ref": "v0.5.0",
-    "commit": "86e995fb932393919503f5265fb2b06aa1038003",
-    "version": "0.5.0"
+    "ref": "v0.5.1",
+    "commit": "2a54a6e9a2a64cf082212f8d94bb218ebc385d4b",
+    "version": "0.5.1"
   },
-  "allowedVersions": "0.5.0",
+  "allowedVersions": "0.5.1",
   "hostRange": "0.4.0-rc.2",
   "targets": [
     "macos-arm64",
@@ -53,6 +53,7 @@
   "releasePins": {
     "v0.4.2": "5247dd6813d6e4430728f39ccc63d43cda046022",
     "v0.4.3": "eba73e9bab96179bab2fa500319a7642218eb21d",
-    "v0.5.0": "86e995fb932393919503f5265fb2b06aa1038003"
+    "v0.5.0": "86e995fb932393919503f5265fb2b06aa1038003",
+    "v0.5.1": "2a54a6e9a2a64cf082212f8d94bb218ebc385d4b"
   }
 }
